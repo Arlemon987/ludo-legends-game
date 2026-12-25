@@ -21,7 +21,9 @@ Original game with original code and artwork.
 - **Extra turn** for rolling a 6, capturing, or getting a token home
 - **Three 6s in a row** forfeits the turn
 - Exact roll needed to finish; full rankings (1st–4th) with confetti
-- Animated dice and token movement, sound effects, move log
+- Compact board-first screen: mode-choice window before start, player chips at each corner
+- The dice travels corner to corner to the current player — tap it at your own corner to roll
+- Animated dice and token movement, sound effects, last-move ticker
 - Fully responsive — mobile and desktop
 
 ## Run locally

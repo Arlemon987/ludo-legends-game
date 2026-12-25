@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Ludo Legends — Play Ludo Online Free</title>
-<meta name="description" content="Play Ludo Legends free in your browser. Race your 4 tokens home against the computer or friends in 2, 3 or 4 player mode. Captures, safe stars, blockades and extra turns!">
+<meta name="description" content="Play Ludo Legends free in your browser. Choose your mode in the start window, then tap the dice at your own corner as it travels player to player. Captures, safe stars, blockades and extra turns!">
 <meta property="og:title" content="Ludo Legends — Play Ludo Online Free">
 <meta property="og:description" content="Roll a six, capture your rivals, and race all 4 tokens home. Vs computer or 2-4 players on one device.">
 <meta property="og:type" content="website">
@@ -16,16 +16,22 @@
   body{min-height:100vh;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#fff;user-select:none;
     background:radial-gradient(1000px 600px at 20% -10%,#7b2ff7 0%,transparent 60%),
                radial-gradient(900px 600px at 110% 110%,#f107a3 0%,transparent 55%),
-               linear-gradient(160deg,#141433,#241047 55%,#12082b);padding:14px}
-  header{text-align:center;margin:2px 0 12px}
-  h1{font-size:clamp(34px,6vw,56px);font-weight:1000;font-style:italic;letter-spacing:1px;line-height:1;
+               linear-gradient(160deg,#141433,#241047 55%,#12082b);padding:8px 10px}
+  #topbar{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  h1{flex:1;font-size:clamp(24px,5vw,36px);font-weight:1000;font-style:italic;letter-spacing:.5px;line-height:1;
      background:linear-gradient(180deg,#fff200,#ffb300 55%,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent;
-     filter:drop-shadow(0 3px 0 rgba(0,0,0,.55))}
-  .tag{font-weight:700;color:#d9e6ff;margin-top:5px;font-size:clamp(13px,2.4vw,16px)}
-  .layout{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;max-width:1120px;margin:0 auto}
+     filter:drop-shadow(0 2px 0 rgba(0,0,0,.55))}
+  .iconBtn{width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(14,12,44,.7);
+    color:#fff;font-size:19px;cursor:pointer;flex:0 0 auto}
+  .iconBtn:hover{background:rgba(255,46,136,.75)}
+  #statusBar{max-width:680px;margin:8px auto 0;text-align:center}
+  #status{display:inline-block;background:rgba(14,12,44,.72);border:2px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:7px 18px;font-weight:900;font-size:clamp(14px,3.4vw,17px)}
+  #log{margin-top:5px;font-size:13px;color:#b9cdf5;font-weight:700;min-height:17px}
   /* ---------- board ---------- */
-  #boardWrap{position:relative;width:min(94vw,640px);aspect-ratio:1;background:#fff;border-radius:18px;
-    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px #2b0a4a;overflow:hidden;flex:0 0 auto}
+  #boardWrap{position:relative;width:min(88vw,calc(100dvh - 205px),640px);min-width:280px;aspect-ratio:1;margin:30px auto 34px;
+    background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px #2b0a4a;flex:0 0 auto}
+  #board{border-radius:18px;overflow:hidden}
   #board{position:absolute;inset:0;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr)}
   .cell{border:1px solid #c9cede;background:#fff;display:flex;align-items:center;justify-content:center;
     font-size:clamp(9px,2vw,17px);color:#8a90a6;line-height:1}
@@ -49,85 +55,105 @@
   @keyframes pulse{from{scale:1;filter:brightness(1)}to{scale:1.22;filter:brightness(1.35) drop-shadow(0 0 9px #ffd93d)}}
   .token.pop{animation:pop .3s ease}
   @keyframes pop{0%{scale:.4}60%{scale:1.35}100%{scale:1}}
-  /* ---------- panel ---------- */
-  #panel{width:min(94vw,360px);background:rgba(14,12,44,.72);border:2px solid rgba(255,255,255,.16);border-radius:20px;
-    padding:16px;backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-  .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-  .modeBtn{border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;border-radius:13px;
-    padding:10px 6px;font-weight:900;font-size:14px;cursor:pointer}
-  .modeBtn.active{background:linear-gradient(135deg,#ff2e88,#ff8a00);border-color:#ffd93d}
-  #players{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-  .pcard{display:flex;align-items:center;gap:10px;border-radius:13px;padding:8px 12px;background:rgba(255,255,255,.07);
-    border:2px solid transparent;font-weight:800}
-  .pcard.active{border-color:#ffd93d;background:rgba(255,217,61,.16);box-shadow:0 0 16px rgba(255,217,61,.35)}
-  .dot{width:22px;height:22px;border-radius:50%;border:2.5px solid #fff;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.4)}
-  .pcard .who{flex:1}
-  .pcard .prog{font-size:12px;color:#cfe0ff;font-weight:700}
-  .rank{background:#ffd93d;color:#5a3b00;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:1000}
-  #turnBar{display:flex;align-items:center;gap:16px}
-  #dice{width:78px;height:78px;flex:0 0 auto;background:linear-gradient(145deg,#ffffff,#dfe6f2);border-radius:17px;position:relative;
-    box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 -5px 10px rgba(0,0,0,.15);border:4px solid #888}
+  /* ---------- corner players + travelling dice ---------- */
+  .cornerChip{position:absolute;z-index:12;display:flex;align-items:center;gap:6px;background:rgba(14,12,44,.82);
+    border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 11px 4px 5px;font-weight:900;
+    font-size:clamp(11px,2.6vw,14px);transition:all .3s;pointer-events:none;white-space:nowrap}
+  .cornerChip .dot{width:17px;height:17px;border-radius:50%;border:2px solid #fff;flex:0 0 auto}
+  .cornerChip.active{border-color:#ffd93d;box-shadow:0 0 18px rgba(255,217,61,.75);scale:1.12;background:rgba(90,59,0,.9)}
+  .cornerChip.inactive{opacity:.32;filter:grayscale(1)}
+  .chip-0{left:12.5%;top:1.4%} .chip-1{right:12.5%;top:1.4%}
+  .chip-2{right:12.5%;bottom:1.4%} .chip-3{left:12.5%;bottom:1.4%}
+  #dice{position:absolute;z-index:16;width:12.5%;aspect-ratio:1;background:linear-gradient(145deg,#ffffff,#dfe6f2);
+    border-radius:18%;border:4px solid #888;cursor:default;padding:0;
+    box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 -5px 10px rgba(0,0,0,.15);
+    transition:left .55s cubic-bezier(.45,-0.1,.3,1.25),top .55s cubic-bezier(.45,-0.1,.3,1.25),border-color .3s}
+  #dice.pos-0{left:-4%;top:-4%} #dice.pos-1{left:91.5%;top:-4%}
+  #dice.pos-2{left:91.5%;top:91.5%} #dice.pos-3{left:-4%;top:91.5%}
+  #dice:disabled{opacity:1}
+  #dice.tappable{cursor:pointer;animation:dicePulse .6s ease-in-out infinite alternate}
+  @keyframes dicePulse{from{scale:1}to{scale:1.14;filter:drop-shadow(0 0 13px #ffd93d)}}
   #dice.rolling{animation:shake .45s ease}
-  @keyframes shake{0%,100%{rotate:0}25%{rotate:-14deg;translate:0 -7px}55%{rotate:12deg}80%{rotate:-6deg;translate:0 -3px}}
+  @keyframes shake{0%,100%{rotate:0}25%{rotate:-15deg}55%{rotate:13deg}80%{rotate:-7deg}}
   .pip{position:absolute;width:17%;aspect-ratio:1;border-radius:50%;background:#1c1c34;transform:translate(-50%,-50%)}
-  #status{flex:1;font-weight:900;font-size:17px;line-height:1.3;min-height:44px}
-  #rollBtn{width:100%;margin-top:14px;border:none;border-radius:999px;padding:15px;font-size:22px;font-weight:1000;letter-spacing:1px;
-    color:#fff;background:linear-gradient(180deg,#37e05a,#12a53c);box-shadow:0 7px 0 #0a6e27,0 16px 30px rgba(0,0,0,.45);cursor:pointer}
-  #rollBtn:disabled{filter:grayscale(.8) brightness(.65);cursor:default;box-shadow:0 3px 0 #333}
-  #rollBtn:not(:disabled):hover{filter:brightness(1.1)}
-  #rollBtn:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 #0a6e27}
-  .rowBtns{display:flex;gap:8px;margin-top:12px}
-  .smallBtn{flex:1;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;
-    padding:9px;font-weight:900;cursor:pointer;font-size:14px}
-  #log{margin-top:14px;font-size:13.5px;color:#cfe0ff;font-weight:600;display:flex;flex-direction:column;gap:4px;min-height:20px}
-  details{margin-top:14px;font-size:13.5px;color:#d9e6ff;line-height:1.55}
-  summary{cursor:pointer;font-weight:900;color:#ffd93d}
-  #winner{display:none;margin-top:14px;text-align:center;background:linear-gradient(135deg,#ffd93d,#ff8a00);color:#4a2b00;
-    border-radius:15px;padding:14px;font-weight:1000;font-size:19px}
+  #diceLabel{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);background:#12a53c;color:#fff;
+    font-size:11px;font-weight:1000;letter-spacing:1px;border-radius:999px;padding:2px 10px;white-space:nowrap;
+    box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  /* ---------- start window + winner ---------- */
+  #modeModal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:rgba(8,6,32,.68);backdrop-filter:blur(5px)}
+  #modeModal.hidden{display:none}
+  .modalCard{width:min(94vw,440px);background:linear-gradient(165deg,#2b1470,#180a45);border:2.5px solid rgba(255,217,61,.55);
+    border-radius:26px;padding:26px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+  .modalCard h2{font-size:clamp(30px,7vw,42px);font-weight:1000;font-style:italic;line-height:1.05;
+    background:linear-gradient(180deg,#fff200,#ffb300 55%,#ff2e88);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .modalCard .sub{color:#d9e6ff;font-weight:700;margin:8px 0 18px;font-size:15px}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .modeBtn{border:2.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:17px;
+    padding:16px 8px;font-weight:1000;font-size:17px;cursor:pointer;line-height:1.35}
+  .modeBtn small{display:block;font-weight:700;font-size:12px;color:#cfe0ff;margin-top:3px}
+  .modeBtn:hover,.modeBtn.active{background:linear-gradient(135deg,#ff2e88,#ff8a00);border-color:#ffd93d;transform:scale(1.03)}
+  .modalCard .rules{margin-top:17px;font-size:13px;color:#b9cdf5;font-weight:600;line-height:1.55}
+  #backBtn{display:none;margin-top:15px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;
+    border-radius:999px;padding:9px 22px;font-weight:900;cursor:pointer}
+  #winner{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;
+    background:rgba(8,6,32,.55);border-radius:18px;padding:18px}
+  .winnerCard{background:linear-gradient(160deg,#ffd93d,#ff8a00);color:#4a2b00;border-radius:22px;padding:24px 26px;
+    text-align:center;font-weight:1000;box-shadow:0 24px 55px rgba(0,0,0,.55);max-width:92%}
+  #winnerText{font-size:clamp(21px,5vw,30px);line-height:1.35}
+  .winnerBtns{display:flex;gap:10px;justify-content:center;margin-top:17px;flex-wrap:wrap}
+  .winnerBtns button{border:none;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:1000;cursor:pointer;color:#fff;
+    background:linear-gradient(180deg,#37e05a,#12a53c);box-shadow:0 5px 0 #0a6e27}
+  .winnerBtns button.alt{background:linear-gradient(180deg,#7b2ff7,#5a1ec2);box-shadow:0 5px 0 #3c1285}
   .confetti{position:fixed;top:-14px;width:10px;height:15px;z-index:60;pointer-events:none;border-radius:2px}
   footer{text-align:center;color:#9fb4dd;font-size:13px;font-weight:600;margin:16px 0 4px}
-  @media(max-width:560px){body{padding:8px}#panel{padding:13px}}
+  @media(max-width:560px){body{padding:6px 8px}#boardWrap{margin:26px auto 30px}}#panel{padding:13px}}
 </style>
 </head>
 <body>
-<header>
+<div id="topbar">
   <h1>👑 LUDO LEGENDS</h1>
-  <div class="tag">Roll a six. Capture your rivals. Race all 4 tokens home!</div>
-</header>
+  <button class="iconBtn" id="menuBtn" title="Change mode">☰</button>
+  <button class="iconBtn" id="restartBtn" title="Restart game">↻</button>
+  <button class="iconBtn" id="muteBtn" title="Sound on/off">🔊</button>
+</div>
+<div id="statusBar">
+  <div id="status">Choose a mode to start!</div>
+  <div id="log"></div>
+</div>
 
-<div class="layout">
-  <div id="boardWrap">
-    <div id="board"></div>
-    <div id="centerHome"><span>HOME</span></div>
-    <div id="tokens"></div>
-  </div>
-
-  <div id="panel">
-    <div class="modes">
-      <button class="modeBtn active" data-mode="computer">🤖 Vs Computer</button>
-      <button class="modeBtn" data-mode="2">👥 2 Players</button>
-      <button class="modeBtn" data-mode="3">👥 3 Players</button>
-      <button class="modeBtn" data-mode="4">👥 4 Players</button>
+<div id="boardWrap">
+  <div id="board"></div>
+  <div id="centerHome"><span>HOME</span></div>
+  <div id="tokens"></div>
+  <div id="cornerChips"></div>
+  <button id="dice" class="pos-0" aria-label="dice — tap to roll"></button>
+  <div id="winner">
+    <div class="winnerCard">
+      <div id="winnerText"></div>
+      <div class="winnerBtns">
+        <button id="againBtn">↻ Play again</button>
+        <button id="changeModeBtn" class="alt">☰ Change mode</button>
+      </div>
     </div>
-    <div id="players"></div>
-    <div id="turnBar">
-      <div id="dice" aria-label="dice"></div>
-      <div id="status">Your turn — roll the dice!</div>
-    </div>
-    <button id="rollBtn">🎲 ROLL DICE</button>
-    <div id="winner"></div>
-    <div class="rowBtns">
-      <button class="smallBtn" id="restartBtn">↻ New game</button>
-      <button class="smallBtn" id="muteBtn">🔊 Sound on</button>
-    </div>
-    <div id="log"></div>
-    <details>
-      <summary>📜 How to play</summary>
-      Roll a <b>6</b> to bring a token out of base. Move around the board and up your colour's home column — exact roll needed to finish. Land on a rival to <b>capture</b> them back to base. ⭐ star squares are safe. Two tokens of one colour form a <b>blockade</b> rivals can't pass or land on. Rolling a 6, capturing, or getting a token home gives an <b>extra turn</b> — but three 6s in a row forfeits the turn. First to get all 4 tokens home wins!
-    </details>
   </div>
 </div>
-<footer>Original Ludo game · Play free on mobile or desktop · Vs computer or pass-and-play with friends</footer>
+
+<div id="modeModal">
+  <div class="modalCard">
+    <h2>👑 LUDO LEGENDS</h2>
+    <div class="sub">Choose your mode to start the game</div>
+    <div class="modes">
+      <button class="modeBtn active" data-mode="computer">🤖 Vs Computer<small>You vs 3 smart bots</small></button>
+      <button class="modeBtn" data-mode="2">👥 2 Players<small>Red vs Yellow</small></button>
+      <button class="modeBtn" data-mode="3">👥 3 Players<small>Pass &amp; play</small></button>
+      <button class="modeBtn" data-mode="4">👥 4 Players<small>Full board battle</small></button>
+    </div>
+    <div class="rules">🎲 The dice travels to each player's corner — tap it at your corner to roll.<br>
+    Roll a 6 to come out · capture rivals · ⭐ safe stars · extra turn on 6 / capture / home</div>
+    <button id="backBtn">← Back to game</button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -206,11 +232,83 @@ function beep(f,dur,type,vol,slide){
     o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
   }catch(e){}
 }
+/* Realistic dice + pawn sounds, synthesised with WebAudio noise/knocks (no audio files) */
+var noiseBuffer=null;
+function ensureAudio(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  if(!noiseBuffer){
+    noiseBuffer=audioCtx.createBuffer(1,audioCtx.sampleRate*0.5,audioCtx.sampleRate);
+    var data=noiseBuffer.getChannelData(0);
+    for(var i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+  }
+  return audioCtx;
+}
+function noiseHit(delay,dur,freq,vol,type){
+  if(muted) return;
+  try{
+    var ctx=ensureAudio(), t=ctx.currentTime+delay;
+    var src=ctx.createBufferSource(); src.buffer=noiseBuffer;
+    src.playbackRate.value=0.85+Math.random()*0.4;
+    var filter=ctx.createBiquadFilter(); filter.type=type||'bandpass';
+    filter.frequency.value=freq; filter.Q.value=1.1;
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    src.connect(filter); filter.connect(g); g.connect(ctx.destination);
+    src.start(t); src.stop(t+dur+0.02);
+  }catch(e){}
+}
+function knock(delay,freq,vol,dur){
+  if(muted) return;
+  try{
+    var ctx=ensureAudio(), t=ctx.currentTime+delay;
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(freq,t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(70,freq*0.42),t+(dur||0.09));
+    g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.09));
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+(dur||0.09)+0.02);
+  }catch(e){}
+}
 var sfx={
-  dice:function(){[0,70,140].forEach(function(ms){setTimeout(function(){beep(220+Math.random()*160,0.05,'square',0.05);},ms);});},
-  step:function(){beep(520,0.06,'triangle',0.06,700);},
-  out:function(){beep(660,0.14,'triangle',0.11,990);},
-  capture:function(){beep(880,0.3,'sawtooth',0.12,140);},
+  // dice shaking in hand, then tumbling/clattering across the board
+  dice:function(){
+    [0,55,115,180,255,335,420].forEach(function(ms,i){
+      var d=ms/1000;
+      noiseHit(d,0.045,2100+Math.random()*1500,0.16-i*0.012);
+      knock(d,300+Math.random()*260,0.05,0.05);
+    });
+  },
+  // dice settling: two hard plastic-on-board impacts
+  diceLand:function(){
+    noiseHit(0,0.07,1500,0.34);
+    knock(0,235,0.30,0.11);
+    noiseHit(0.09,0.05,1900,0.20);
+    knock(0.09,310,0.16,0.08);
+    noiseHit(0.17,0.035,2600,0.10);
+  },
+  // pawn/button tapping from square to square; final step lands harder
+  step:function(final){
+    var pitch=final?330:430+Math.random()*90;
+    knock(0,pitch,final?0.34:0.22,final?0.12:0.075);
+    noiseHit(0,final?0.06:0.035,final?1700:2900,final?0.22:0.12,'highpass');
+    if(final) knock(0.055,190,0.14,0.09);
+  },
+  out:function(){
+    knock(0,520,0.24,0.08); noiseHit(0,0.04,3200,0.13,'highpass');
+    knock(0.09,300,0.30,0.11); noiseHit(0.09,0.06,1600,0.20);
+  },
+  click:function(){
+    knock(0,640,0.10,0.045); noiseHit(0,0.025,3600,0.07,'highpass');
+  },
+  capture:function(){
+    noiseHit(0,0.12,900,0.38); knock(0,180,0.40,0.16);
+    noiseHit(0.1,0.2,2400,0.16); knock(0.16,130,0.28,0.18);
+    beep(880,0.3,'sawtooth',0.08,140);
+  },
   home:function(){[660,880,1100].forEach(function(f,i){setTimeout(function(){beep(f,0.16,'triangle',0.11);},i*90);});},
   win:function(){[523,659,784,1046,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.24,'triangle',0.13);},i*150);});}
 };
@@ -298,24 +396,28 @@ function renderTokens(movable){
   });
 }
 function renderPlayers(){
-  var box=$('players'); box.innerHTML='';
-  players.forEach(function(p){
-    var home=p.tokens.filter(function(t){return t===56;}).length;
-    var out=p.tokens.filter(function(t){return t>=0&&t<56;}).length;
-    var card=document.createElement('div');
-    card.className='pcard'+((phase!=='over'&&p===cur())?' active':'');
-    card.innerHTML='<span class="dot" style="background:'+COLORS[p.color].hex+'"></span>'+
-      '<span class="who">'+p.name+' <span style="color:'+COLORS[p.color].hex+'">●</span>'+(p.ai?' 🤖':'')+
-      '<div class="prog">'+home+' home · '+out+' on board · '+(4-home-out)+' in base</div></span>'+
-      (p.rank?'<span class="rank">'+['','🥇 1st','🥈 2nd','🥉 3rd','4th'][p.rank]+'</span>':'');
-    box.appendChild(card);
-  });
+  var box=$('cornerChips'); box.innerHTML='';
+  for(var color=0;color<4;color++){
+    var p=null;
+    players.forEach(function(pl){ if(pl.color===color) p=pl; });
+    var chip=document.createElement('div');
+    chip.className='cornerChip chip-'+color+(!p?' inactive':'')+((p&&phase!=='over'&&phase!=='menu'&&p===cur())?' active':'');
+    if(p){
+      var home=p.tokens.filter(function(t){return t===56;}).length;
+      chip.innerHTML='<span class="dot" style="background:'+COLORS[color].hex+'"></span>'+p.name+(p.ai?' 🤖':'')+
+        ' <span>🏠'+home+'/4</span>'+(p.rank?' '+['','🥇','🥈','🥉','4️⃣'][p.rank]:'');
+    } else {
+      chip.innerHTML='<span class="dot" style="background:'+COLORS[color].hex+'"></span>'+COLORS[color].name;
+    }
+    box.appendChild(chip);
+  }
 }
 var PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],
  4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],
  6:[[28,22],[72,22],[28,50],[72,50],[28,78],[72,78]]};
 function renderDice(value){
   var d=$('dice'); d.innerHTML='';
+  var label=document.createElement('span'); label.id='diceLabel'; label.style.display='none'; d.appendChild(label);
   d.style.borderColor=COLORS[cur().color].hex;
   (PIPS[value]||PIPS[6]).forEach(function(pos){
     var pip=document.createElement('span'); pip.className='pip';
@@ -325,15 +427,16 @@ function renderDice(value){
   });
 }
 function setStatus(msg){ $('status').textContent=msg; }
-function log(msg){
-  var box=$('log'), line=document.createElement('div');
-  line.textContent=msg; box.insertBefore(line,box.firstChild);
-  while(box.children.length>5) box.removeChild(box.lastChild);
-}
+function log(msg){ $('log').textContent=msg; }
 function refresh(movable){
   renderTokens(movable||null); renderPlayers();
-  $('rollBtn').disabled=!(phase==='awaitRoll'&&!cur().ai);
-  $('rollBtn').textContent=phase==='over'?'🏁 GAME OVER':(cur().ai?'🤖 '+cur().name+' is playing…':'🎲 ROLL DICE');
+  var d=$('dice');
+  d.className='pos-'+cur().color;
+  var tappable=(phase==='awaitRoll'&&!cur().ai);
+  d.classList.toggle('tappable',tappable);
+  d.disabled=!tappable;
+  var label=$('diceLabel');
+  if(label){ label.style.display=tappable?'block':'none'; label.textContent='🎲 TAP'; }
 }
 
 /* ---------------- turn flow ---------------- */
@@ -342,7 +445,7 @@ function startGame(){
   players=makePlayers();
   order=players.map(function(_,i){return i;});
   turnPtr=0; dice=0; sixStreak=0; rankings=[]; phase='awaitRoll';
-  $('winner').style.display='none'; $('log').innerHTML='';
+  $('winner').style.display='none'; $('modeModal').classList.add('hidden'); $('log').textContent='';
   buildTokens(); renderDice(6); refresh();
   setStatus(cur().ai?cur().name+' starts…':(mode==='computer'?'Your turn — roll a 6 to come out!':cur().name+' starts — roll the dice!'));
   log('🎲 New game started. Good luck!');
@@ -368,7 +471,7 @@ async function rollDice(){
   var diceEl=$('dice'); diceEl.classList.remove('rolling'); void diceEl.offsetWidth; diceEl.classList.add('rolling');
   for(var i=0;i<9;i++){ renderDice(1+Math.floor(Math.random()*6)); await sleep(55); if(id!==gameId) return; }
   dice=1+Math.floor(Math.random()*6);
-  renderDice(dice);
+  renderDice(dice); sfx.diceLand();
   if(dice===6){ sixStreak++; } else { sixStreak=0; }
   log((player.ai?'🤖 ':'')+player.name+' rolled a '+dice+(dice===6?' 🎉':''));
   if(sixStreak>=3){
@@ -417,7 +520,7 @@ async function doMove(player,ti){
     await sleep(320); if(id!==gameId) return;
   } else {
     for(var s=0;s<dice;s++){
-      player.tokens[ti]++; sfx.step(); renderTokens();
+      player.tokens[ti]++; sfx.step(s===dice-1); renderTokens();
       await sleep(175); if(id!==gameId) return;
     }
     prog=player.tokens[ti];
@@ -468,9 +571,9 @@ function gameOver(){
   phase='over'; refresh(); sfx.win(); confetti();
   var winner=rankings[0];
   var medals=['🥇','🥈','🥉','4️⃣'];
-  $('winner').innerHTML='👑 '+winner.name+' WINS!<br><span style="font-size:15px">'+
+  $('winnerText').innerHTML='👑 '+winner.name+' WINS!<br><span style="font-size:16px">'+
     rankings.map(function(p,i){return medals[i]+' '+p.name;}).join(' &nbsp; ')+'</span>';
-  $('winner').style.display='block';
+  $('winner').style.display='flex';
   setStatus('Game over — '+winner.name+' is the Ludo Legend! 👑');
   log('👑 '+winner.name+' wins the game!');
 }
@@ -524,16 +627,34 @@ document.querySelectorAll('.modeBtn').forEach(function(btn){
     btn.classList.add('active'); mode=btn.dataset.mode; startGame();
   });
 });
-$('rollBtn').addEventListener('click',function(){ if(!cur().ai) rollDice(); });
-$('restartBtn').addEventListener('click',startGame);
+$('dice').addEventListener('click',function(){ if(phase==='awaitRoll'&&!cur().ai) rollDice(); });
+$('restartBtn').addEventListener('click',function(){ if(phase!=='menu') startGame(); });
+$('menuBtn').addEventListener('click',function(){
+  $('backBtn').style.display=(phase==='menu')?'none':'inline-block';
+  $('modeModal').classList.remove('hidden');
+});
+$('backBtn').addEventListener('click',function(){ $('modeModal').classList.add('hidden'); });
+$('againBtn').addEventListener('click',startGame);
+$('changeModeBtn').addEventListener('click',function(){
+  $('winner').style.display='none';
+  $('backBtn').style.display='none';
+  $('modeModal').classList.remove('hidden');
+});
 $('muteBtn').addEventListener('click',function(){
-  muted=!muted; $('muteBtn').textContent=muted?'🔇 Sound off':'🔊 Sound on';
+  muted=!muted; $('muteBtn').textContent=muted?'🔇':'🔊';
+});
+document.querySelectorAll('.modeBtn,.iconBtn,.winnerBtns button,#backBtn').forEach(function(b){
+  b.addEventListener('click',function(){ sfx.click(); });
 });
 document.addEventListener('keydown',function(e){
   if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(phase==='awaitRoll'&&!cur().ai) rollDice(); }
 });
 window.__ludo={get players(){return players;},get phase(){return phase;},PATH:PATH,canMove:canMove,startGame:startGame};
-startGame();
+players=makePlayers();
+order=players.map(function(_,i){return i;});
+phase='menu';
+buildTokens(); renderDice(6); refresh();
+setStatus('Choose a mode to start!');
 })();
 </script>
 </body>
