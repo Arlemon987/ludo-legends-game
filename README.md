@@ -12,6 +12,10 @@ Original game with original code and artwork.
 - **2 Players** — Red vs Yellow, pass and play on one device
 - **3 Players / 4 Players** — local pass-and-play
 
+## Offline play 📴
+
+Visit the game link once while online — it saves itself on the device (PWA). After that, disconnect the internet and keep playing, even after closing and reopening the tab. You can also install it to your home screen from the browser menu.
+
 ## Rules implemented
 
 - Roll a **6** to bring a token out of base

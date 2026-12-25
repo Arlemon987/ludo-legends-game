@@ -10,6 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#180a45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -140,7 +146,7 @@
       <button class="modeBtn" data-mode="4">👥 4 Players<small>Full board battle</small></button>
     </div>
     <div class="rules">🎲 The dice travels to each player's corner — tap it at your corner to roll.<br>
-    Roll a 6 to come out · capture rivals · ⭐ safe stars · extra turn on 6 / capture / home</div>
+    Roll a 6 to come out · capture rivals · ⭐ safe stars · extra turn on 6 / capture / home<br>📴 Works offline after your first visit — disconnect the net and play!</div>
     <button id="backBtn">← Back to game</button>
   </div>
 </div>
@@ -626,6 +632,15 @@ order=players.map(function(_,i){return i;});
 phase='menu';
 buildTokens(); renderDice(6); refresh();
 setStatus('Choose a mode to start!');
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(){
+      if(!navigator.onLine) log('📴 Offline mode — game saved on this device, play freely!');
+    }).catch(function(){});
+  });
+}
+window.addEventListener('offline',function(){ log('📴 You are offline — no problem, the game keeps working!'); });
+window.addEventListener('online',function(){ log('🌐 Back online.'); });
 })();
 </script>
 </body>
